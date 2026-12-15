@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "id": "math.algebra.linear-equations",
+  "title": "Linear equations in one variable",
+  "domain": "mathematics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [],
+  "learning_objectives": ["Solve ax + b = 0 for nonzero a and check the solution by substitution."],
+  "assumptions": ["Real-valued coefficients; a is nonzero."],
+  "equations": [{"latex": "x=-b/a", "symbols": [{"symbol":"x","meaning":"unknown scalar","unit":"dimensionless"},{"symbol":"a","meaning":"nonzero coefficient","unit":"dimensionless"},{"symbol":"b","meaning":"constant term","unit":"dimensionless"}]}],
+  "references": [],
+  "validation": {"level":"L0", "limitations":["Illustrative draft only; source inspection, code, tests and license approval pending.", "The a=0 cases are outside this example."]},
+  "evidence": []
+}
