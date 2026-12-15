@@ -1,20 +1,27 @@
 # AZWORX Science — core
 
-Infrastruktur komputasi ilmiah
-
-Shared concept schemas, validators and reproducibility utilities.
+Infrastruktur komputasi ilmiah.
 
 **Open Knowledge. Verifiable Science. Intelligent Research.**
 
-Status: **foundation-proposed**. This repository's proposed foundation is documentation, not a claim of released software or validated scientific content.
+Shared concept schemas, validators and reproducibility utilities. Status: Mission 04 validator candidate, not a scientific validation or released package. See [science](https://github.com/AZWORXSCIENCE/science), [AGENTS.md](AGENTS.md) and [roadmap](ROADMAP.md).
 
-## Scope
-Shared concept schemas, validators and reproducibility utilities. Follow the canonical [science repository](https://github.com/AZWORXSCIENCE/science) and [AGENTS.md](AGENTS.md).
+## Run locally
 
-## Next gate
-Implement a versioned schema validator and deterministic tests. Review the shared standard before implementation.
+Python 3.13.5 was used in the initial local checks. From the repository root:
 
-## Contributions and licensing
-See [CONTRIBUTING.md](CONTRIBUTING.md). License decisions are proposed and pending approval; no permission to reuse is implied by this notice. Third-party rights remain applicable.
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python validator.py contracts/concept.example.json
+```
 
-The copied V1 contract is a draft input; no runtime validator or CI is implemented yet.
+Windows: activate with .venv\Scripts\activate instead.
+
+The CLI returns 0 when all records pass structural checks, 1 if any fail, 2 for invalid CLI usage. It preserves the V1 contract and checks required fields, concept IDs, prerequisite syntax, self-references, references/evidence presence and bounded strict JSON parsing. It does not fetch references, check cross-record graph cycles, validate units, prove formulas or certify evidence. L2–L4 remain human-governed claims; fixture strings are not evidence.
+
+## Contribution and rights
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Proposed license notices remain pending approval. No release or scientific truth is claimed. Read [local test evidence](evidence/mission-04-local.md).
