@@ -1,3 +1,5 @@
 # Contributing
 
 Use a scoped issue and branch. Preserve existing work. Provide actual source locators, rights, test commands, actual outcomes, limitations and AI contribution disclosure. Follow canonical [science governance](https://github.com/AZWORXSCIENCE/science) and local AGENTS.md. Never add secrets, personal data, unsafe practical procedures or unlicensed third-party materials. No merge or release without owner approval. Reserved repositories require activation approval before implementation.
+
+Follow [Governance V2.1](https://github.com/AZWORXSCIENCE/science/blob/main/decisions/0002-governance-v2.1.md) and the [multi-license policy](https://github.com/AZWORXSCIENCE/science/blob/main/LICENSING.md). Submit changes through scoped PRs with source provenance, AI-assistance disclosure, rights evidence and actual verification results. Do not grant a license to unidentified or unverified rights; retain third-party terms and exclude branding. Founder approval is required for changes in activation, governance, licensing scope, publication and releases. Mission 05 remains on hold.
