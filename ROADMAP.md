@@ -1,3 +1,7 @@
 # Core — Mission 04
 
-Review and version copied V1 concept contract. Implement validator and fixtures (positive, negative, boundary), deterministic unit tests and reproducibility record. Configure minimal CI, then record actual checks and review before release. No executable validation package is included at this stage.
+- Implement V1 schema validation and CLI: candidate.
+- Deterministic tests and fixture: candidate; see evidence/mission-04-local.md.
+- Minimal read-only CI: configured, runtime result must be checked in GitHub.
+- Next gates: clean remote CI, independent review and approval. Cross-record graph validation, units, symbolic/numerical utilities and scientific benchmark tests remain future work.
+- No package publication or claims of scientific validation.
