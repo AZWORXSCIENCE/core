@@ -1,6 +1,6 @@
 # AGENTS.md — AZWORX Science
 
-Status: proposed instructions; V2 governance remains pending founder approval. See the [V2 proposal](https://github.com/AZWORXSCIENCE/science/blob/main/decisions/0001-foundation.md). Scope: repository and descendants unless more specific approved instructions apply.
+Status: approved Governance V2.1; see the [founder decision](https://github.com/AZWORXSCIENCE/science/blob/main/decisions/0002-governance-v2.1.md). Scope: repository and descendants unless more specific approved instructions apply.
 
 ## Mission
 Build a sourced, reproducible scientific education library. Read the canonical [science blueprint](https://github.com/AZWORXSCIENCE/science) and repository-specific instructions before changing files. Inspect Git history and current work; continue from verified checkpoints. Use the smallest effective solution.
@@ -31,5 +31,8 @@ Build a sourced, reproducible scientific education library. Read the canonical [
 Include repository, branch, exact commit, files changed, tests passed/failed/skipped, actual CI run links if available, evidence status, licensing notes, open blockers and next step. Never claim inaccessible work is complete.
 
 ## Repository-specific scope
-Shared concept schemas, validators and reproducibility utilities. Current status: foundation-proposed. Next gate: Record independent review of the V1 validator and tests.
-If reserved, do not implement beyond approved scope/activation documentation. If canonical standards are not yet merged, ask the maintainer for the reviewed baseline.
+Shared concept schemas, validators and reproducibility utilities. Current status: foundation. Next gate: Record independent review of the V1 validator and tests.
+If reserved, do not implement beyond approved scope/activation documentation. Use the current approved canonical standards.
+
+## Governance and rights
+Follow [Governance V2.1](https://github.com/AZWORXSCIENCE/science/blob/main/decisions/0002-governance-v2.1.md) and the [multi-license policy](https://github.com/AZWORXSCIENCE/science/blob/main/LICENSING.md). Submit changes through scoped PRs with source provenance, AI-assistance disclosure, rights evidence and actual verification results. Do not grant a license to unidentified or unverified rights; retain third-party terms and exclude branding. Founder approval is required for changes in activation, governance, licensing scope, publication and releases. Mission 05 remains on hold.
