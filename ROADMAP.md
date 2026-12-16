@@ -4,6 +4,6 @@ The V1.0.0 schema, CLI, fixture and contract tests were integrated in [PR #2](ht
 
 - [Local test evidence](evidence/mission-04-local.md) and [post-merge checks](evidence/mission-04-checks.md)
 - [Successful main CI run](https://github.com/AZWORXSCIENCE/core/actions/runs/49696120082)
-- Independent reviewer sign-off remains open. Record reviewer, commit, environment, commands, actual results and limitations before claiming independent reproduction.
+- [Final engineering audit](evidence/mission-04-final-audit.md): 19 existing tests and 31 additional audit cases passed; main CI successful. Independent reviewer sign-off remains open. Record reviewer, commit, environment, commands, actual results and limitations before claiming independent reproduction.
 
 Cross-record graph validation, unit checks, numerical utilities and scientific benchmarks remain future work. No package release or scientific validation is claimed.

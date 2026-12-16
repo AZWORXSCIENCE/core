@@ -26,4 +26,4 @@ The CLI returns 0 when all records pass structural checks, 1 if any fail, 2 for 
 
 ## Contribution and rights
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Governance V2.1 is founder-approved; the [multi-license policy](https://github.com/AZWORXSCIENCE/science/blob/main/LICENSING.md) applies only to explicitly marked, rights-cleared works. Existing implementation, tests and copied contracts are not granted a new license by this notice. No release or scientific truth is claimed. Read [local test evidence](evidence/mission-04-local.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Governance V2.1 is founder-approved; the [multi-license policy](https://github.com/AZWORXSCIENCE/science/blob/main/LICENSING.md) applies only to explicitly marked, rights-cleared works. Existing implementation, tests and copied contracts are not granted a new license by this notice. No release or scientific truth is claimed. Read [local test evidence](evidence/mission-04-local.md), [final engineering audit](evidence/mission-04-final-audit.md) and [file-specific licensing scope](LICENSING.md).
