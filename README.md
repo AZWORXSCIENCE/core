@@ -24,6 +24,12 @@ Windows: activate with .venv\Scripts\activate instead.
 
 The CLI returns 0 when all records pass structural checks, 1 if any fail, 2 for invalid CLI usage. It preserves the V1 contract and checks required fields, concept IDs, prerequisite syntax, self-references, references/evidence presence and bounded strict JSON parsing. It does not fetch references, check cross-record graph cycles, validate units, prove formulas or certify evidence. L2–L4 remain human-governed claims; fixture strings are not evidence.
 
+## Versioned contract compatibility
+
+The original schema at contracts/concept.schema.json remains byte-for-byte unchanged (1.0.0). The additive [1.1.0 schema](contracts/concept.schema.v1.1.0.json) supports Chemistry as well as Mathematics and Physics. The CLI dispatches only to these two fixed local contracts by schema_version. Chemistry IDs use the chemistry. prefix and can reference existing mathematics, physics or chemistry prerequisites; Mathematics and Physics cannot depend on Chemistry in either version. Existing 1.0.0 concept records need no migration. Unknown versions are rejected. Test fixtures are synthetic and do not constitute scientific content.
+
+See [Mission 07 compatibility evidence](evidence/mission-07-chemistry-compatibility.md). Core validates structure only, not scientific review or publication readiness.
+
 ## Contribution and rights
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Governance V2.1 is founder-approved; the [multi-license policy](https://github.com/AZWORXSCIENCE/science/blob/main/LICENSING.md) applies only to explicitly marked, rights-cleared works. Existing implementation, tests and copied contracts are not granted a new license by this notice. No release or scientific truth is claimed. Read [local test evidence](evidence/mission-04-local.md), [final engineering audit](evidence/mission-04-final-audit.md) and [file-specific licensing scope](LICENSING.md).

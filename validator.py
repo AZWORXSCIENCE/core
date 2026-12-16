@@ -1,4 +1,4 @@
-"""Validate V1 scientific concept records; never certify scientific truth."""
+"""Validate versioned scientific concept records; never certify scientific truth."""
 import argparse
 import json
 import re
@@ -8,9 +8,11 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent
 SCHEMA = ROOT / "contracts" / "concept.schema.json"
+SCHEMA_V1_1 = ROOT / "contracts" / "concept.schema.v1.1.0.json"
 MAX_BYTES = 1_048_576
 ID = re.compile(r"[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*){2,}")
 PREFIX = {"mathematics": "math.", "physics": "physics."}
+PREFIX_V1_1 = {**PREFIX, "chemistry": "chemistry."}
 
 
 def _unique(pairs):
@@ -36,7 +38,11 @@ def load_json(path):
 
 
 def validate(record):
-    schema = load_json(SCHEMA)
+    # Only fixed, shipped schemas may be selected. Legacy records retain
+    # their exact original schema and prerequisite-prefix behavior.
+    use_v1_1 = isinstance(record, dict) and record.get("schema_version") == "1.1.0"
+    schema = load_json(SCHEMA_V1_1 if use_v1_1 else SCHEMA)
+    prefixes = PREFIX_V1_1 if use_v1_1 else PREFIX
     Draft202012Validator.check_schema(schema)
     errors = sorted(Draft202012Validator(schema).iter_errors(record),
                     key=lambda e: (str(list(e.absolute_path)), e.message))
@@ -44,10 +50,13 @@ def validate(record):
         return [f"{e.json_path}: {e.message}" for e in errors]
     issues = []
     cid = record["id"]
-    if not cid.startswith(PREFIX[record["domain"]]) or not ID.fullmatch(cid):
+    if not cid.startswith(prefixes[record["domain"]]) or not ID.fullmatch(cid):
         issues.append("id: invalid domain prefix or concept ID")
+    # Only Chemistry can point to Chemistry prerequisites in v1.1.
+    # This preserves the existing direction of domain dependencies.
+    prerequisite_prefixes = tuple(prefixes.values()) if record["domain"] == "chemistry" else tuple(PREFIX.values())
     for prerequisite in record["prerequisites"]:
-        if not ID.fullmatch(prerequisite) or not prerequisite.startswith(tuple(PREFIX.values())):
+        if not ID.fullmatch(prerequisite) or not prerequisite.startswith(prerequisite_prefixes):
             issues.append(f"prerequisites: invalid concept ID {prerequisite!r}")
         elif prerequisite == cid:
             issues.append("prerequisites: self-reference")
