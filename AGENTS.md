@@ -1,6 +1,6 @@
 # AGENTS.md — AZWORX Science
 
-Status: proposed instructions; adopt only after owner approval. Scope: repository and descendants unless more specific approved instructions apply.
+Status: proposed instructions; V2 governance remains pending founder approval. See the [V2 proposal](https://github.com/AZWORXSCIENCE/science/blob/main/decisions/0001-foundation.md). Scope: repository and descendants unless more specific approved instructions apply.
 
 ## Mission
 Build a sourced, reproducible scientific education library. Read the canonical [science blueprint](https://github.com/AZWORXSCIENCE/science) and repository-specific instructions before changing files. Inspect Git history and current work; continue from verified checkpoints. Use the smallest effective solution.
@@ -31,5 +31,5 @@ Build a sourced, reproducible scientific education library. Read the canonical [
 Include repository, branch, exact commit, files changed, tests passed/failed/skipped, actual CI run links if available, evidence status, licensing notes, open blockers and next step. Never claim inaccessible work is complete.
 
 ## Repository-specific scope
-Shared concept schemas, validators and reproducibility utilities. Current status: foundation-proposed. Next gate: Implement a versioned schema validator and deterministic tests.
+Shared concept schemas, validators and reproducibility utilities. Current status: foundation-proposed. Next gate: Record independent review of the V1 validator and tests.
 If reserved, do not implement beyond approved scope/activation documentation. If canonical standards are not yet merged, ask the maintainer for the reviewed baseline.
