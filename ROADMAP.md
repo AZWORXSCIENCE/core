@@ -1,7 +1,9 @@
 # Core — Mission 04
 
-- Implement V1 schema validation and CLI: candidate.
-- Deterministic tests and fixture: candidate; see evidence/mission-04-local.md.
-- Minimal read-only CI: configured, runtime result must be checked in GitHub.
-- Next gates: clean remote CI, independent review and approval. Cross-record graph validation, units, symbolic/numerical utilities and scientific benchmark tests remain future work.
-- No package publication or claims of scientific validation.
+The V1.0.0 schema, CLI, fixture and contract tests were integrated in [PR #2](https://github.com/AZWORXSCIENCE/core/pull/2). [PR #3](https://github.com/AZWORXSCIENCE/core/pull/3) added the README header.
+
+- [Local test evidence](evidence/mission-04-local.md) and [post-merge checks](evidence/mission-04-checks.md)
+- [Successful main CI run](https://github.com/AZWORXSCIENCE/core/actions/runs/49696120082)
+- Independent reviewer sign-off remains open. Record reviewer, commit, environment, commands, actual results and limitations before claiming independent reproduction.
+
+Cross-record graph validation, unit checks, numerical utilities and scientific benchmarks remain future work. No package release or scientific validation is claimed.
