@@ -11,6 +11,9 @@ DOMAINS = {
     "computer-science": ["math.functions.linear-functions", "computer-science.fixture.prior"],
     "astronomy": ["physics.mechanics.energy-conservation", "math.geometry.vectors-2d",
                   "astronomy.fixture.prior"],
+    "earth-science": ["math.algebra.linear-equations", "physics.measurement.si-units",
+                      "chemistry.fundamentals.chemical-bonding", "statistics.descriptive.summary",
+                      "astronomy.planetary.solar-system", "earth-science.fixture.prior"],
 }
 
 
@@ -36,6 +39,19 @@ class FundamentalContractTests(unittest.TestCase):
 
     def test_astronomy(self):
         self.assertEqual(validate(fixture("astronomy", DOMAINS["astronomy"])), [])
+
+    def test_earth_science(self):
+        self.assertEqual(validate(fixture("earth-science", DOMAINS["earth-science"])), [])
+
+    def test_earth_science_rejects_unplanned_dependencies(self):
+        for domain in ("biology", "computer-science", "engineering"):
+            with self.subTest(domain=domain):
+                self.assertTrue(validate(fixture("earth-science", [f"{domain}.fixture.prior"])))
+
+    def test_existing_domains_reject_reverse_earth_science_dependencies(self):
+        for domain in ("chemistry", "biology", "statistics", "computer-science", "astronomy"):
+            with self.subTest(domain=domain):
+                self.assertTrue(validate(fixture(domain, ["earth-science.fixture.prior"])))
 
     def test_new_domains_invalid_for_v1(self):
         for domain in DOMAINS:

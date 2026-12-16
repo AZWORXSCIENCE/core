@@ -26,7 +26,7 @@ The CLI returns 0 when all records pass structural checks, 1 if any fail, 2 for 
 
 ## Versioned contract compatibility
 
-The original schema at contracts/concept.schema.json remains byte-for-byte unchanged (1.0.0). The additive [1.1.0 schema](contracts/concept.schema.v1.1.0.json) supports Chemistry, Biology, Statistics, Computer Science, and Astronomy as well as Mathematics and Physics. The CLI dispatches only to these two fixed local contracts by schema_version. Each new domain has its own prefix and explicitly allowed prerequisite directions in the validator; no reverse dependencies from legacy domains into the five new domains. Structural support does not activate any reserved repository. Existing 1.0.0 concept records need no migration. Unknown versions are rejected. Test fixtures are synthetic and do not constitute scientific content.
+The original schema at contracts/concept.schema.json remains byte-for-byte unchanged (1.0.0). The additive [1.1.0 schema](contracts/concept.schema.v1.1.0.json) supports Chemistry, Biology, Statistics, Computer Science, Astronomy, and Earth Science as well as Mathematics and Physics. The CLI dispatches only to these two fixed local contracts by schema_version. Each new domain has its own prefix and explicitly allowed prerequisite directions in the validator; no reverse dependencies from legacy domains into the six new domains. Structural support does not activate any reserved repository. Existing 1.0.0 concept records need no migration. Unknown versions are rejected. Test fixtures are synthetic and do not constitute scientific content.
 
 See [Mission 07 compatibility evidence](evidence/mission-07-chemistry-compatibility.md). Core validates structure only, not scientific review or publication readiness.
 

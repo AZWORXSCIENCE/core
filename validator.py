@@ -14,7 +14,7 @@ ID = re.compile(r"[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*){2,}")
 PREFIX = {"mathematics": "math.", "physics": "physics."}
 PREFIX_V1_1 = {**PREFIX, "chemistry": "chemistry.", "biology": "biology.",
                "statistics": "statistics.", "computer-science": "computer-science.",
-               "astronomy": "astronomy."}
+               "astronomy": "astronomy.", "earth-science": "earth-science."}
 # Explicit prerequisite direction: domain availability is not activation.
 PREREQUISITE_PREFIXES_V1_1 = {
     "mathematics": ("math.", "physics."),  # preserve the v1.0 validator behavior
@@ -24,6 +24,8 @@ PREREQUISITE_PREFIXES_V1_1 = {
     "statistics": ("math.", "statistics."),
     "computer-science": ("math.", "computer-science."),
     "astronomy": ("math.", "physics.", "astronomy."),
+    "earth-science": ("math.", "physics.", "chemistry.", "statistics.",
+                      "astronomy.", "earth-science."),
 }
 
 
