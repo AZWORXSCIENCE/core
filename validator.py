@@ -12,7 +12,19 @@ SCHEMA_V1_1 = ROOT / "contracts" / "concept.schema.v1.1.0.json"
 MAX_BYTES = 1_048_576
 ID = re.compile(r"[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*){2,}")
 PREFIX = {"mathematics": "math.", "physics": "physics."}
-PREFIX_V1_1 = {**PREFIX, "chemistry": "chemistry."}
+PREFIX_V1_1 = {**PREFIX, "chemistry": "chemistry.", "biology": "biology.",
+               "statistics": "statistics.", "computer-science": "computer-science.",
+               "astronomy": "astronomy."}
+# Explicit prerequisite direction: domain availability is not activation.
+PREREQUISITE_PREFIXES_V1_1 = {
+    "mathematics": ("math.", "physics."),  # preserve the v1.0 validator behavior
+    "physics": ("math.", "physics."),
+    "chemistry": ("math.", "physics.", "chemistry."),
+    "biology": ("math.", "physics.", "chemistry.", "biology."),
+    "statistics": ("math.", "statistics."),
+    "computer-science": ("math.", "computer-science."),
+    "astronomy": ("math.", "physics.", "astronomy."),
+}
 
 
 def _unique(pairs):
@@ -52,9 +64,10 @@ def validate(record):
     cid = record["id"]
     if not cid.startswith(prefixes[record["domain"]]) or not ID.fullmatch(cid):
         issues.append("id: invalid domain prefix or concept ID")
-    # Only Chemistry can point to Chemistry prerequisites in v1.1.
-    # This preserves the existing direction of domain dependencies.
-    prerequisite_prefixes = tuple(prefixes.values()) if record["domain"] == "chemistry" else tuple(PREFIX.values())
+    # Preserve legacy behavior and explicitly constrain new-domain directions.
+    # No cross-domain cycle/target-existence certification is implied.
+    prerequisite_prefixes = (PREREQUISITE_PREFIXES_V1_1[record["domain"]]
+                             if use_v1_1 else tuple(PREFIX.values()))
     for prerequisite in record["prerequisites"]:
         if not ID.fullmatch(prerequisite) or not prerequisite.startswith(prerequisite_prefixes):
             issues.append(f"prerequisites: invalid concept ID {prerequisite!r}")
