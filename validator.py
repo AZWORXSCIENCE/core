@@ -78,7 +78,7 @@ def validate(record):
     if use_v1_2:
         prerequisite_prefixes = PREREQUISITE_PREFIXES_V1_2[record["domain"]]
     for prerequisite in record["prerequisites"]:
-        if not ID.fullmatch(prerequisite) or not prerequisite.startswith(prerequisite_prefixes):
+        if not ID.fullmatch(prerequisite) or not prerequisite.startswith(tuple(prerequisite_prefixes)):
             issues.append(f"prerequisites: invalid concept ID {prerequisite!r}")
         elif prerequisite == cid:
             issues.append("prerequisites: self-reference")
