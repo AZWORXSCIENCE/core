@@ -86,7 +86,7 @@ class ChemistryContractTests(unittest.TestCase):
                     self.assertTrue(validate(obj))
 
     def test_unknown_version_and_nonstring_rejected(self):
-        for version in ("1.2.0", "../../other", 1, [], {}, None):
+        for version in ("1.3.0", "../../other", 1, [], {}, None):
             with self.subTest(version=version):
                 obj = copy.deepcopy(self.record)
                 obj["schema_version"] = version
