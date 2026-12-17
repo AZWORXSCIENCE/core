@@ -9,6 +9,7 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parent
 SCHEMA = ROOT / "contracts" / "concept.schema.json"
 SCHEMA_V1_1 = ROOT / "contracts" / "concept.schema.v1.1.0.json"
+SCHEMA_V1_2 = ROOT / "contracts" / "concept.schema.v1.2.0.json"
 MAX_BYTES = 1_048_576
 ID = re.compile(r"[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*){2,}")
 PREFIX = {"mathematics": "math.", "physics": "physics."}
@@ -27,6 +28,9 @@ PREREQUISITE_PREFIXES_V1_1 = {
     "earth-science": ("math.", "physics.", "chemistry.", "statistics.",
                       "astronomy.", "earth-science."),
 }
+
+PREFIX_V1_2 = {**PREFIX_V1_1, **{d: d + "." for d in ["artificial-intelligence","robotics","quantum","engineering","energy","materials-science","neuroscience","aerospace"]}}
+PREREQUISITE_PREFIXES_V1_2 = {**PREREQUISITE_PREFIXES_V1_1, **{"artificial-intelligence":["math.","statistics.","computer-science.","artificial-intelligence."],"robotics":["math.","physics.","computer-science.","robotics."],"quantum":["math.","physics.","chemistry.","quantum."],"engineering":["math.","physics.","engineering."],"energy":["math.","physics.","earth-science.","energy."],"materials-science":["math.","physics.","chemistry.","materials-science."],"neuroscience":["math.","biology.","chemistry.","neuroscience."],"aerospace":["math.","physics.","astronomy.","earth-science.","aerospace."]}}
 
 
 def _unique(pairs):
@@ -55,8 +59,9 @@ def validate(record):
     # Only fixed, shipped schemas may be selected. Legacy records retain
     # their exact original schema and prerequisite-prefix behavior.
     use_v1_1 = isinstance(record, dict) and record.get("schema_version") == "1.1.0"
-    schema = load_json(SCHEMA_V1_1 if use_v1_1 else SCHEMA)
-    prefixes = PREFIX_V1_1 if use_v1_1 else PREFIX
+    use_v1_2 = isinstance(record, dict) and record.get("schema_version") == "1.2.0"
+    schema = load_json(SCHEMA_V1_2 if use_v1_2 else SCHEMA_V1_1 if use_v1_1 else SCHEMA)
+    prefixes = PREFIX_V1_2 if use_v1_2 else PREFIX_V1_1 if use_v1_1 else PREFIX
     Draft202012Validator.check_schema(schema)
     errors = sorted(Draft202012Validator(schema).iter_errors(record),
                     key=lambda e: (str(list(e.absolute_path)), e.message))
@@ -70,6 +75,8 @@ def validate(record):
     # No cross-domain cycle/target-existence certification is implied.
     prerequisite_prefixes = (PREREQUISITE_PREFIXES_V1_1[record["domain"]]
                              if use_v1_1 else tuple(PREFIX.values()))
+    if use_v1_2:
+        prerequisite_prefixes = PREREQUISITE_PREFIXES_V1_2[record["domain"]]
     for prerequisite in record["prerequisites"]:
         if not ID.fullmatch(prerequisite) or not prerequisite.startswith(prerequisite_prefixes):
             issues.append(f"prerequisites: invalid concept ID {prerequisite!r}")
